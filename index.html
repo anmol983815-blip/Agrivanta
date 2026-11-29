@@ -71,6 +71,10 @@ h2{margin:14px 0 2px;font-size:28px;color:var(--g);font-weight:700;text-align:ce
 <div id="app"></div>
 <div id="toast"></div>
 <script type="module">
+// Initialize Vercel Web Analytics
+import {inject} from "https://cdn.jsdelivr.net/npm/@vercel/analytics@2/+esm";
+inject();
+
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,setPersistence,browserLocalPersistence,browserSessionPersistence,createUserWithEmailAndPassword,signInWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,doc,getDoc,setDoc,updateDoc,addDoc,collection,getDocs,query,where} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";

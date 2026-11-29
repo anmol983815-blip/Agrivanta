@@ -1,0 +1,23 @@
+{
+  "name": "agrivanta",
+  "version": "1.0.0",
+  "description": "Smart Farming. Better Business.",
+  "main": "index.html",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anmol983815-blip/Agrivanta.git"
+  },
+  "keywords": ["agriculture", "farming", "mandi", "agrivanta"],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/anmol983815-blip/Agrivanta/issues"
+  },
+  "homepage": "https://github.com/anmol983815-blip/Agrivanta#readme",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
