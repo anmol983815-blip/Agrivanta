@@ -103,7 +103,7 @@ fpd:"OTP reset is not switched on yet. Agents: contact support. Farmers and trad
 out:"Sign out",trial:"Free trial",days:"days left",trialEnd:"Your free trial has ended. Contact us to continue creating slips.",
 addp:"Add farmer / trader",pname:"Name",village:"Village",create2:"Create invitation",parties:"Your farmers and traders",none:"Nobody added yet.",
 inv:"Invited",active:"Active ✔",send:"Send on WhatsApp",s1:"Create farmer slip",s2:"Create trader slip",soon:"Coming next",
-hi:"Namaste",linked:"Your agents",noslip:"Your slips and khata will appear here once your agent creates them.",
+hi:"Namaste",linked:"Your agents",addcode:"Add another agent",noslip:"Your slips and khata will appear here once your agent creates them.",
 e_mob:"Enter a valid 10-digit mobile number",e_pw:"Enter your password",e_pwlen:"Password must be at least 6 characters",e_pwm:"Passwords do not match",
 e_name:"Enter your full name",e_code:"Enter the 8-character invitation code",e_badcode:"This invitation code is not valid for this mobile number and role",
 e_exists:"This mobile number is already registered. Please login.",e_login:"Wrong mobile number or password",e_gen:"Something went wrong. Please try again.",
@@ -123,7 +123,7 @@ fpd:"OTP से पासवर्ड बदलना अभी चालू न
 out:"साइन आउट",trial:"मुफ़्त ट्रायल",days:"दिन बाकी",trialEnd:"आपका मुफ़्त ट्रायल खत्म हो गया है। पर्चे बनाना जारी रखने के लिए हमसे संपर्क करें।",
 addp:"किसान / व्यापारी जोड़ें",pname:"नाम",village:"गाँव",create2:"निमंत्रण बनाएं",parties:"आपके किसान और व्यापारी",none:"अभी कोई नहीं जुड़ा।",
 inv:"निमंत्रित",active:"चालू ✔",send:"WhatsApp पर भेजें",s1:"किसान पर्चा बनाएं",s2:"व्यापारी पर्चा बनाएं",soon:"जल्द आ रहा है",
-hi:"नमस्ते",linked:"आपके एजेंट",noslip:"आपके एजेंट के पर्चे बनाने के बाद आपके पर्चे और खाता यहाँ दिखेंगे।",
+hi:"नमस्ते",linked:"आपके एजेंट",addcode:"दूसरा एजेंट जोड़ें",noslip:"आपके एजेंट के पर्चे बनाने के बाद आपके पर्चे और खाता यहाँ दिखेंगे।",
 e_mob:"सही 10 अंकों का मोबाइल नंबर डालें",e_pw:"पासवर्ड डालें",e_pwlen:"पासवर्ड कम से कम 6 अक्षर का हो",e_pwm:"दोनों पासवर्ड मेल नहीं खाते",
 e_name:"अपना पूरा नाम डालें",e_code:"8 अक्षर का निमंत्रण कोड डालें",e_badcode:"यह निमंत्रण कोड इस मोबाइल नंबर और भूमिका के लिए सही नहीं है",
 e_exists:"यह मोबाइल नंबर पहले से रजिस्टर है। कृपया लॉगिन करें।",e_login:"मोबाइल नंबर या पासवर्ड गलत है",e_gen:"कुछ गड़बड़ हो गई। फिर से कोशिश करें।",
@@ -173,7 +173,7 @@ agent:()=>{const a=S.agent,d=Math.ceil((a.trialEnds-Date.now())/864e5),inv=S.inv
 <div class="card"><h3>${t("parties")}</h3>${S.parties.length?S.parties.map(p=>{const used=inv[p.code]&&inv[p.code].used;return `<div class="p"><div><b>${esc(p.name)}</b> <span class="tg">${t(p.role)}</span><small>${esc(p.village||"")} · ${esc(p.mobile)}</small>${used?"":`<small>Code: <span class="code">${esc(p.code)}</span></small>`}</div><div>${used?`<span class="tg">${t("active")}</span>`:`<a class="tg w" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/91${esc(p.mobile)}?text=${encodeURIComponent(t("wa1").replace("{n}",p.name).replace("{f}",a.firm).replace("{u}",location.origin).replace("{r}",t(p.role)).replace("{c}",p.code))}">${t("send")}</a>`}</div></div>`}).join(""):`<small>${t("none")}</small>`}</div>
 <div class="card soon"><h3>${t("s1")}</h3><small>${t("soon")}</small></div><div class="card soon"><h3>${t("s2")}</h3><small>${t("soon")}</small></div>`},
 member:()=>{const p=S.prof;return `<div class="top">${logo(120)}<div class="who"><b>${t("hi")}, ${esc(p.name)}</b><br><span>${t(p.role)}</span></div><button data-a="out">${t("out")}</button></div>${pill()}
-<div class="card"><h3>${t("linked")}</h3>${(p.linked||[]).map(l=>`<div class="p"><b>${esc(l.agentName)}</b><span class="tg">${t("active")}</span></div>`).join("")}</div><div class="card soon"><small>${t("noslip")}</small></div>`}};
+<div class="card"><h3>${t("linked")}</h3>${(p.linked||[]).map(l=>`<div class="p"><b>${esc(l.agentName)}</b><span class="tg">${t("active")}</span></div>`).join("")}</div><div class="card"><h3>${t("addcode")}</h3>${fld("lock","ac2",t("code"),"text",'maxlength="8" style="text-transform:uppercase;letter-spacing:2px"')}<div class="btn s" data-a="addcode">${t("actb")}</div></div><div class="card soon"><small>${t("noslip")}</small></div>`}};
 
 function render(){
  if(!ok){$("app").innerHTML=`<div class="c">${logo(240)}<div class="note">${t("e_cfg")}</div></div>`;return}
@@ -200,6 +200,12 @@ async function makeProfile(u,o){let linked=[];
 const gen=()=>{const c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",a=new Uint8Array(8);crypto.getRandomValues(a);return[...a].map(x=>c[x%32]).join("")};
 
 const act={
+ addcode:async()=>{const c=val("ac2").toUpperCase();if(c.length!==8)return toast(t("e_code"));
+  try{const r=doc(db,"invites",c),s=await getDoc(r),d=s.exists()&&s.data();
+   if(!d||d.used||d.role!==S.prof.role||(d.mobile&&d.mobile!==S.prof.mobile))throw new Error("code");
+   await updateDoc(r,{used:true,uid:S.user.uid});
+   await updateDoc(doc(db,"users",S.user.uid),{linked:[...(S.prof.linked||[]),{agentId:d.agentId,partyId:d.partyId,agentName:d.agentName}]});
+   await reload();toast("✔")}catch(x){toast(x.message==="code"?t("e_badcode"):t("e_gen"))}},
  lang:d=>{lang=d.l;try{localStorage.setItem("agv.lang",lang)}catch(e){}render()},
  go:d=>{S.screen=d.s;render()},
  eye:d=>{const i=$(d.id);i.type=i.type==="password"?"text":"password"},
